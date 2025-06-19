@@ -141,7 +141,7 @@ export function callService(element, scope) {
                 resolve(); // Resolve the promise after assigning the result
             })
             .catch((error) => {
-                console.log('got this error', error);
+                console.log('Got this ', error);
                 reject(error); // Reject the promise if there's an error
             });
     });
