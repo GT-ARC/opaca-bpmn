@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.1.0, buildDate: 2025-04-03--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
+<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.2.0, buildDate: 2025-06-25--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
   <bpmn2:extensionElements>
     <vsdt2:services>
       <vsdt2:service type="OPACA Action" method="POST" uri="http://10.42.6.107:8000" name="KitchenAgent::GetGroceryList" id="service_3tek2k3">
@@ -16,6 +16,13 @@
   </bpmn2:extensionElements>
   <bpmn2:process id="Process_1" name="demo-kitchen-process" isExecutable="true">
     <bpmn2:documentation>Process build around the KitchenAgent of OPACAs demo-services. User decides actions and when to stop.</bpmn2:documentation>
+    <bpmn2:extensionElements>
+      <vsdt2:variables>
+        <vsdt2:variable name="continue" type="boolean"/>
+        <vsdt2:variable name="item_var" type="string"/>
+        <vsdt2:variable name="action_var" type="string"/>
+      </vsdt2:variables>
+    </bpmn2:extensionElements>
     <bpmn2:startEvent id="StartEvent_1" name="Start">
       <bpmn2:outgoing>Flow_0upavj5</bpmn2:outgoing>
     </bpmn2:startEvent>
@@ -32,7 +39,7 @@
     <bpmn2:userTask id="Activity_143w5vk" name="User decides to continue" vsdt2:type="input" vsdt2:message="&quot;Items on the list: &quot; + resultGetGroceries">
       <bpmn2:extensionElements>
         <vsdt2:targets>
-          <vsdt2:target name="continue" type="boolean" description="&quot;continue or done?&quot;"/>
+          <vsdt2:target var="continue" description="&quot;continue or done?&quot;"/>
         </vsdt2:targets>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_0ivsgzq</bpmn2:incoming>
@@ -43,8 +50,8 @@
     <bpmn2:userTask id="Activity_0bqf0wt" name="User decides action" vsdt2:type="input" vsdt2:message="&quot;What would you like to do with the groceries? Define the action and the item (if applicable)&quot;">
       <bpmn2:extensionElements>
         <vsdt2:targets>
-          <vsdt2:target name="user_item" type="string" description="&quot;grocery type&quot;"/>
-          <vsdt2:target name="action" type="string" description="&quot;'add' or 'remove'&quot;"/>
+          <vsdt2:target variable="item_var" description="&quot;grocery type&quot;"/>
+          <vsdt2:target variable="action_var" description="&quot;'add' or 'remove'&quot;"/>
         </vsdt2:targets>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_08b98vy</bpmn2:incoming>
@@ -82,7 +89,7 @@
     <bpmn2:serviceTask id="Activity_1ldksqr" name="Add grocery items" vsdt2:serviceImpl="service_3feb890">
       <bpmn2:extensionElements>
         <vsdt2:assignments>
-          <vsdt2:assignment variable="item" expression="user_item" assignTime="START"/>
+          <vsdt2:assignment variable="item" expression="item_var" assignTime="START"/>
         </vsdt2:assignments>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_05ctej6</bpmn2:incoming>
@@ -91,7 +98,7 @@
     <bpmn2:serviceTask id="Activity_08m107q" name="Remove grocery item" vsdt2:serviceImpl="service_37k6bjc">
       <bpmn2:extensionElements>
         <vsdt2:assignments>
-          <vsdt2:assignment variable="item" expression="user_item" assignTime="START"/>
+          <vsdt2:assignment variable="item" expression="item_var" assignTime="START"/>
         </vsdt2:assignments>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_01ea497</bpmn2:incoming>

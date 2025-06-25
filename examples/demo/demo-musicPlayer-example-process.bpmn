@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.1.0, buildDate: 2025-04-08--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
+<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.2.0, buildDate: 2025-06-25--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
   <bpmn2:extensionElements>
     <vsdt2:services>
       <vsdt2:service type="OPACA Action" method="POST" uri="http://10.42.6.107:8000" name="MusicPlayerAgent::PlayTrack" id="service_1epdl7s">
@@ -17,9 +17,9 @@
     <bpmn2:documentation>Process build around the musicPlayer to set and turn off a timer.</bpmn2:documentation>
     <bpmn2:extensionElements>
       <vsdt2:variables>
-        <vsdt2:variable name="val_alarm_off" type="boolean"/>
-        <vsdt2:variable name="val_timer_definition" type="string"/>
-        <vsdt2:variable name="val_track_id" type="integer"/>
+        <vsdt2:variable name="alarm_off" type="boolean"/>
+        <vsdt2:variable name="timer_definition" type="string"/>
+        <vsdt2:variable name="track_id_var" type="integer"/>
       </vsdt2:variables>
     </bpmn2:extensionElements>
     <bpmn2:startEvent id="StartEvent_1" name="Start">
@@ -40,7 +40,7 @@
           <vsdt2:target name="user_off" type="boolean" description="&quot;'true' or 'false'&quot;"/>
         </vsdt2:targets>
         <vsdt2:assignments>
-          <vsdt2:assignment variable="val_alarm_off" expression="true" assignTime="END"/>
+          <vsdt2:assignment variable="alarm_off" expression="true" assignTime="END"/>
         </vsdt2:assignments>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_1lc4yw4</bpmn2:incoming>
@@ -50,12 +50,11 @@
     <bpmn2:userTask id="Activity_13f0f2k" name="Set timer" vsdt2:type="input" vsdt2:message="&quot;How long do you want the timer to run?&quot;">
       <bpmn2:extensionElements>
         <vsdt2:targets>
-          <vsdt2:target name="user_time" type="integer" description="&quot;time in seconds&quot;"/>
-          <vsdt2:target name="user_track_id" type="integer" description="&quot;The track you want as your alarm&quot;"/>
+          <vsdt2:target variable="timer_definition" description="&quot;time in seconds&quot;"/>
+          <vsdt2:target variable="track_id_var" description="&quot;The track you want as your alarm&quot;"/>
         </vsdt2:targets>
         <vsdt2:assignments>
-          <vsdt2:assignment variable="val_timer_definition" expression="&quot;PT&quot; + user_time + &quot;S&quot;" assignTime="END"/>
-          <vsdt2:assignment variable="val_track_id" expression="user_track_id" assignTime="END"/>
+          <vsdt2:assignment variable="timer_definition" expression="&quot;PT&quot; + timer_definition + &quot;S&quot;" assignTime="END"/>
         </vsdt2:assignments>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_1676krm</bpmn2:incoming>
@@ -70,7 +69,7 @@
     <bpmn2:serviceTask id="Activity_0tklv3n" name="Play song" vsdt2:serviceImpl="service_1epdl7s">
       <bpmn2:extensionElements>
         <vsdt2:assignments>
-          <vsdt2:assignment variable="track_id" expression="val_track_id" assignTime="START"/>
+          <vsdt2:assignment variable="track_id" expression="track_id_var" assignTime="START"/>
         </vsdt2:assignments>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_1yiyq2i</bpmn2:incoming>
@@ -83,7 +82,7 @@
     <bpmn2:boundaryEvent id="Event_13wn2hk" name="time is up" attachedToRef="Activity_0ay9e8z">
       <bpmn2:outgoing>Flow_1yiyq2i</bpmn2:outgoing>
       <bpmn2:timerEventDefinition id="TimerEventDefinition_061g0yp">
-        <bpmn2:timeDuration xsi:type="bpmn2:tFormalExpression">val_timer_definition</bpmn2:timeDuration>
+        <bpmn2:timeDuration xsi:type="bpmn2:tFormalExpression">timer_definition</bpmn2:timeDuration>
       </bpmn2:timerEventDefinition>
     </bpmn2:boundaryEvent>
     <bpmn2:sequenceFlow id="Flow_1yiyq2i" sourceRef="Event_13wn2hk" targetRef="Activity_0tklv3n"/>

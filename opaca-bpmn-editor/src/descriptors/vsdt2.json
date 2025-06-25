@@ -170,13 +170,17 @@
     },
     {
       "name": "Target",
-      "superClass": [ "Variable" ],
       "properties": [
+        {
+          "name": "variable",
+          "isAttr": true,
+          "type": "String"
+        },
         {
           "name": "description",
           "isAttr": true,
           "type": "String",
-          "description": "Description of the expected input"
+          "description": "Description of the target variable for the user"
         }
       ]
     },

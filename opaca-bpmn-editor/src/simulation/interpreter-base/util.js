@@ -1,7 +1,7 @@
 import {getParentElement, getRootElement} from "../../provider/util";
 import {getRelevantServiceProperty, getServices} from "../../views/services/util";
 import {getVariables} from "../../provider/variables/util";
-import {getAssignments} from "../../provider/assignments/util";
+import {getAllVariables, getAssignments} from "../../provider/assignments/util";
 import {is} from "bpmn-js/lib/util/ModelUtil";
 import {call} from "../../opacaUtil";
 import {getTargets} from "../../provider/userTaskInformation/targets/util";
@@ -175,9 +175,13 @@ export function createUserTask(element, scope){
 
         // Get targets
         const targets = getTargets(bpmnElement);
+        // Get all variables
+        const variables = getAllVariables(bpmnElement);
 
         // Function to validate the input and display errors using HTML5 validation
         function validateInput(target, inputElement) {
+            const type = variables.find(v => v.name === target.variable)?.type;
+
             let value = inputElement.value;
 
             // Clear previous validation messages
@@ -192,43 +196,43 @@ export function createUserTask(element, scope){
                 }
 
                 // Validate based on target type
-                switch (target.type) {
+                switch (type) {
                     case 'string':
                         if(typeof value !== 'string'){
-                            inputElement.setCustomValidity(`${target.name} is not a valid string.`);
+                            inputElement.setCustomValidity(`${target.variable} is not a valid string.`);
                         }
                         break;
                     case 'integer':
                         if (isNaN(value) || !Number.isInteger(value)) {
-                            inputElement.setCustomValidity(`${target.name} is not a valid integer.`);
+                            inputElement.setCustomValidity(`${target.variable} is not a valid integer.`);
                         }
                         break;
                     case 'float':
                     case 'number':
                         if (isNaN(value)) {
-                            inputElement.setCustomValidity(`${target.name} is not a valid number.`);
+                            inputElement.setCustomValidity(`${target.variable} is not a valid number.`);
                         }
                         break;
                     case 'boolean':
                         if (typeof value !== 'boolean') {
-                            inputElement.setCustomValidity(`${target.name} should be a boolean`);
+                            inputElement.setCustomValidity(`${target.variable} should be a boolean`);
                         }
                         break;
                     case 'array':
                         if (!Array.isArray(value)) {
-                            inputElement.setCustomValidity(`${target.name} cannot be parsed into an array.`);
+                            inputElement.setCustomValidity(`${target.variable} cannot be parsed into an array.`);
                         }
                         break;
                     case 'object':
                         if(typeof value !== 'object' || value === null || Array.isArray(value)){
-                            inputElement.setCustomValidity(`${target.name} is not a valid JSON object.`);
+                            inputElement.setCustomValidity(`${target.variable} is not a valid JSON object.`);
                         }
                         break;
                     default:
                         break;
                 }
             } else {
-                inputElement.setCustomValidity(`Expected a string for ${target.name}, but got a file.`);
+                inputElement.setCustomValidity(`Expected a string for ${target.variable}, but got a file.`);
             }
             // If there's a validation message, the input will be marked invalid
             inputElement.reportValidity();
@@ -242,18 +246,20 @@ export function createUserTask(element, scope){
             }
 
             targets.forEach(target => {
+                const type = variables.find(v => v.name === target.variable)?.type;
+
                 const formGroup = document.createElement('div');
                 formGroup.classList.add('form-group', 'entry');
 
                 const label = document.createElement('label');
-                label.setAttribute('for', target.name);
-                label.textContent = `${target.name} (${target.type})`;
+                label.setAttribute('for', target.variable);
+                label.textContent = `${target.variable} (${type})`;
                 // Add description as tooltip, if it is defined
-                label.title = restrictedEval(target.description || `"${target.name}"`, parentScope);
+                label.title = restrictedEval(target.description || `"${target.variable}"`, parentScope);
 
                 let inputElement = document.createElement('input');
-                inputElement.setAttribute('id', target.name);
-                inputElement.setAttribute('name', target.name);
+                inputElement.setAttribute('id', target.variable);
+                inputElement.setAttribute('name', target.variable);
                 inputElement.required = true;
 
                 // Add blur event to trigger validation on focus loss
@@ -273,10 +279,10 @@ export function createUserTask(element, scope){
             const formData = new FormData(dialog.querySelector('form'));
             if(targets){
                 targets.forEach(target => {
-                    let value = formData.get(target.name);
+                    let value = formData.get(target.variable);
 
-                    makeAssignment({variable: target.name, expression: value}, parentScope);
-                    logAssignment(target.name, element, parentScope);
+                    makeAssignment({variable: target.variable, expression: value}, parentScope);
+                    logAssignment(target.variable, element, parentScope);
                 });
             }
             resolve();
@@ -436,9 +442,7 @@ function validateAndReplaceTokens(tokens, parentScope){
 
 function tokenizeExpression(expression){
     // Split the expression into tokens
-    const tokens = expression.match(/("[^"]*"|'[^']*'|`[^`]*`|\w+:|\d+|\w+|\.\w+|[^\w\s])/g);
-    //console.log(tokens);
-    return tokens;
+    return expression.match(/("[^"]*"|'[^']*'|`[^`]*`|\w+:|\d+|\w+|\.\w+|[^\w\s])/g);
 }
 
 // Match expression before calling eval

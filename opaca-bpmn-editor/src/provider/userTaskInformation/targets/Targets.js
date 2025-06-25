@@ -4,9 +4,9 @@ import {
     getTargetsExtension
 } from './util';
 
-import Variable from '../../variables/parts/Variable'; // Reusing the Variable component
+import Target from './Target';
 import { without } from 'min-dash';
-import { getRelevantBusinessObject, createElement, nextId } from "../../util";
+import { getRelevantBusinessObject, createElement } from "../../util";
 
 export default function Targets({ element, injector }) {
     const businessObject = getRelevantBusinessObject(element);
@@ -20,14 +20,13 @@ export default function Targets({ element, injector }) {
 
         return {
             id,
-            label: target.get('name') || '',
-            entries: Variable({ // Reusing the Variable component
+            label: target.get('variable') || '',
+            entries: Target({ // Reusing the Variable component
                 idPrefix: id,
                 element,
-                variable: target,
-                addDescription: true // Adding description
+                target
             }),
-            autoFocusEntry: id + '-name',
+            autoFocusEntry: id + '-variable',
             remove: removeFactory({ commandStack, element, target })
         };
     });
@@ -131,8 +130,7 @@ function addFactory({ element, bpmnFactory, commandStack }) {
         }
 
         const newTarget = createElement('vsdt2:Target', {
-            name: nextId('Target_'),
-            type: '',
+            variable: '',
             description: ''
         }, extension, bpmnFactory);
 
