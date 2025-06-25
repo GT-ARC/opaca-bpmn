@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.1.0, buildDate: 2025-06-11--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
+<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.2.0, buildDate: 2025-06-25--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
   <bpmn2:extensionElements>
     <vsdt2:services>
       <vsdt2:service type="OPACA Action" method="POST" uri="http://10.42.6.107:8000" name="home-assistant-agent::GetSensorId" id="service_1gdu2bv">
@@ -46,6 +46,7 @@
       <vsdt2:variables>
         <vsdt2:variable name="tmp_co2_high" type="double"/>
         <vsdt2:variable name="tmp_window" type="string"/>
+        <vsdt2:variable name="room_var" type="string"/>
       </vsdt2:variables>
     </bpmn2:extensionElements>
     <bpmn2:startEvent id="StartEvent_1">
@@ -79,7 +80,11 @@
     <bpmn2:sequenceFlow id="Flow_1jgwkxt" sourceRef="Gateway_0u5v054" targetRef="Activity_1m25dob"/>
     <bpmn2:sequenceFlow id="Flow_0rt4iod" sourceRef="Activity_1m25dob" targetRef="Gateway_1sgnkdm"/>
     <bpmn2:serviceTask id="Activity_0qjvijs" name="Get Sensor ID" vsdt2:serviceImpl="service_1gdu2bv">
-      <bpmn2:extensionElements/>
+      <bpmn2:extensionElements>
+        <vsdt2:assignments>
+          <vsdt2:assignment variable="room" expression="room_var" assignTime="START"/>
+        </vsdt2:assignments>
+      </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_19527ye</bpmn2:incoming>
       <bpmn2:outgoing>Flow_1odygg0</bpmn2:outgoing>
     </bpmn2:serviceTask>
@@ -132,7 +137,7 @@
     <bpmn2:userTask id="Activity_0d44dk7" name="Ask which room" vsdt2:type="input" vsdt2:message="&quot;Monitor which room?&quot;">
       <bpmn2:extensionElements>
         <vsdt2:targets>
-          <vsdt2:target name="room" type="string" description=""/>
+          <vsdt2:target variable="room" description="&quot;Which room do you want to monitor?&quot;"/>
         </vsdt2:targets>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_17jnqxh</bpmn2:incoming>

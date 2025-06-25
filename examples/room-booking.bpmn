@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.1.0, buildDate: 2025-06-10--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
+<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.2.0, buildDate: 2025-06-25--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
   <bpmn2:extensionElements>
     <vsdt2:services>
       <vsdt2:service type="OPACA Action" method="POST" uri="http://localhost:8000" name="desk-agent::GetRooms" id="service_04kb0p4">
@@ -24,6 +24,7 @@
     <bpmn2:extensionElements>
       <vsdt2:variables>
         <vsdt2:variable name="another" type="boolean"/>
+        <vsdt2:variable name="room_var" type="string"/>
       </vsdt2:variables>
     </bpmn2:extensionElements>
     <bpmn2:startEvent id="StartEvent_1">
@@ -63,7 +64,7 @@
     <bpmn2:userTask id="Activity_1xdxskn" name="Ask User which Room" vsdt2:type="input" vsdt2:message="&quot;Select Room. Available: &quot; + resultGetRooms">
       <bpmn2:extensionElements>
         <vsdt2:targets>
-          <vsdt2:target name="room" type="string" description="&quot;Where to book a desk&quot;"/>
+          <vsdt2:target variable="room_var" description="&quot;Where to book a desk&quot;"/>
         </vsdt2:targets>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_1g9fatv</bpmn2:incoming>
@@ -74,7 +75,7 @@
     <bpmn2:userTask id="Activity_125uwkr" name="Ask whether to book more" vsdt2:type="input" vsdt2:message="&quot;Result of booking desk &quot; + resultGetDesks[0] + &quot;: &quot; + resultBookDesk + &quot;.\nBook another desk?&quot;">
       <bpmn2:extensionElements>
         <vsdt2:targets>
-          <vsdt2:target name="another" type="boolean" description=""/>
+          <vsdt2:target variable="another" description="&quot;Book another room?&quot;"/>
         </vsdt2:targets>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_1ug0lr3</bpmn2:incoming>
@@ -83,7 +84,7 @@
     <bpmn2:serviceTask id="Activity_1tt0i12" name="Find available Desks" vsdt2:serviceImpl="service_140tvp8">
       <bpmn2:extensionElements>
         <vsdt2:assignments>
-          <vsdt2:assignment variable="room" expression="room" assignTime="START"/>
+          <vsdt2:assignment variable="room" expression="room_var" assignTime="START"/>
         </vsdt2:assignments>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_1gmzzds</bpmn2:incoming>
@@ -92,7 +93,7 @@
     <bpmn2:serviceTask id="Activity_0qhcvbn" name="Book next available Desk" vsdt2:serviceImpl="service_3rtfo80">
       <bpmn2:extensionElements>
         <vsdt2:assignments>
-          <vsdt2:assignment variable="room" expression="room" assignTime="START"/>
+          <vsdt2:assignment variable="room" expression="room_var" assignTime="START"/>
           <vsdt2:assignment variable="desk" expression="resultGetDesks[0]" assignTime="START"/>
         </vsdt2:assignments>
       </bpmn2:extensionElements>
