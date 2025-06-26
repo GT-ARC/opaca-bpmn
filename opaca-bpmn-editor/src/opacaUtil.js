@@ -95,8 +95,14 @@ export async function call(uri, serviceMethod, params){
         })
         if (!response.ok) {
             const body = await response.json();
-            if(body.status === 403 && body.error === 'Forbidden'){
+
+            const status = body.statusCode || body.status;
+
+            if(status === 403 && body.error === 'Forbidden'){
                 throw new Error('Failed to call service: Login required.');
+            }
+            if(status === 404){
+                throw new Error('Failed to call service: Resource not found.')
             }
             throw new Error(`${body.message}\n Cause: ${JSON.stringify(body.cause)}`);
         }

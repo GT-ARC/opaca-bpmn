@@ -94,7 +94,7 @@ export function callService(element, scope) {
         const bpmnElement = element.businessObject;
         const serviceImpl = bpmnElement.serviceImpl;
         if(!serviceImpl){
-            reject(new Error('Service implementation not found'));
+            reject(new Error('Service implementation not found.'));
             return;
         }
 
@@ -132,7 +132,7 @@ export function callService(element, scope) {
         // Make service call
         call(uri, service.method, params)
             .then((response) => {
-                console.log('Response from service:', response);
+                //console.log('Response from service:', response);
                 // Assign result
                 if(resName){
                     makeAssignment({variable: resName, expression: response}, parentScope);
@@ -141,7 +141,6 @@ export function callService(element, scope) {
                 resolve(); // Resolve the promise after assigning the result
             })
             .catch((error) => {
-                console.log('Got this ', error);
                 reject(error); // Reject the promise if there's an error
             });
     });
