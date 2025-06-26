@@ -79,12 +79,24 @@ InterpreterBase.prototype.setActive = function(isExecutable){
 
 // Handle User and Service Tasks
 InterpreterBase.prototype._handleAsyncTasks = async function(element, scope){
-    // Pause at UserTasks and ServiceTasks until their actions are complete
-    this.simulator.waitAtElement(element);
-    // Await results
-    await handleStart(element, scope);
-    // Trigger to continue simulation
-    this.simulationSupport.triggerElement(element.id);
+    try{
+        // Pause at UserTasks and ServiceTasks until their actions are complete
+        this.simulator.waitAtElement(element);
+        // Await results
+        await handleStart(element, scope);
+        // Trigger to continue simulation
+        this.simulationSupport.triggerElement(element.id);
+    }catch(err){
+        // Display error message
+        const errorContainer = document.getElementById('runtime-error');
+        errorContainer.innerHTML = err;
+        errorContainer.style.display = 'block';
+
+        setTimeout(() => {
+            errorContainer.style.display = 'none';
+        }, 8000);
+        this.simulator.reset();
+    }
 }
 
 

@@ -72,7 +72,7 @@ function removeFactory({ commandStack, element, variable }) {
         // If there are assignments, they must be removed first
         if(hasAssignment){
             // Display error message
-            const errorContainer = document.getElementById('delete-assigned-var');
+            const errorContainer = document.getElementById('runtime-error');
             errorContainer.innerHTML = 'There are assignments to the variable you want to delete.';
             errorContainer.style.display = 'block';
 
