@@ -137,7 +137,7 @@
     <bpmn2:userTask id="Activity_0d44dk7" name="Ask which room" vsdt2:type="input" vsdt2:message="&quot;Monitor which room?&quot;">
       <bpmn2:extensionElements>
         <vsdt2:targets>
-          <vsdt2:target variable="room" description="&quot;Which room do you want to monitor?&quot;"/>
+          <vsdt2:target variable="room_var" description="&quot;Which room do you want to monitor?&quot;"/>
         </vsdt2:targets>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_17jnqxh</bpmn2:incoming>

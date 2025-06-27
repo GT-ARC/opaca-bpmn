@@ -1,22 +1,22 @@
-<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.2.0, buildDate: 2025-06-25--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
+<?xml version="1.0" encoding="UTF-8"?><!--appVersion: 0.1.0, buildDate: 2025-06-27--><bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:vsdt2="https://raw.githubusercontent.com/GT-ARC/opaca-bpmn/refs/heads/main/opaca-bpmn-editor/src/descriptors/vsdt2.json" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
   <bpmn2:extensionElements>
     <vsdt2:services>
-      <vsdt2:service type="OPACA Action" method="POST" uri="http://localhost:8000" name="desk-agent::GetRooms" id="service_04kb0p4">
+      <vsdt2:service type="OPACA Action" method="POST" uri="http://10.42.6.107:8000" name="desk-booking-agent::GetRooms" id="service_04kb0p4">
         <vsdt2:result name="resultGetRooms" type="array"/>
       </vsdt2:service>
-      <vsdt2:service type="OPACA Action" method="POST" uri="http://localhost:8000" name="desk-agent::GetDesks" id="service_140tvp8">
+      <vsdt2:service type="OPACA Action" method="POST" uri="http://10.42.6.107:8000" name="desk-booking-agent::BookDesk" id="service_3rtfo80">
         <vsdt2:parameter name="room" type="string"/>
-        <vsdt2:result name="resultGetDesks" type="array"/>
+        <vsdt2:parameter name="desk" type="integer"/>
+        <vsdt2:result name="resultBookDesk" type="boolean"/>
       </vsdt2:service>
-      <vsdt2:service type="OPACA Action" method="POST" uri="http://localhost:8000" name="desk-agent::IsFree" id="service_1rca3bt">
+      <vsdt2:service type="OPACA Action" method="POST" uri="http://10.42.6.107:8000" name="desk-booking-agent::IsFree" id="service_1rca3bt">
         <vsdt2:parameter name="room" type="string"/>
         <vsdt2:parameter name="desk" type="integer"/>
         <vsdt2:result name="resultIsFree" type="boolean"/>
       </vsdt2:service>
-      <vsdt2:service type="OPACA Action" method="POST" uri="http://localhost:8000" name="desk-agent::BookDesk" id="service_3rtfo80">
+      <vsdt2:service type="OPACA Action" method="POST" uri="http://10.42.6.107:8000" name="desk-booking-agent::GetDesks" id="service_140tvp8">
         <vsdt2:parameter name="room" type="string"/>
-        <vsdt2:parameter name="desk" type="integer"/>
-        <vsdt2:result name="resultBookDesk" type="boolean"/>
+        <vsdt2:result name="resultGetDesks" type="array"/>
       </vsdt2:service>
     </vsdt2:services>
   </bpmn2:extensionElements>
